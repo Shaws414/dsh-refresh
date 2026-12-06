@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reload page button",
+    "description": "Adds a Reload page action above Settings in the sidebar foot. One click reloads the interface so plugins or skills installed while DSH was running appear without quitting the app. It reloads the page only: the Host process, running sessions, and background jobs continue."
+  }
+}

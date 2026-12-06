@@ -1,0 +1,56 @@
+{
+  "name": "dsh-refresh",
+  "version": "0.1.0",
+  "description": "A Reload page action in the sidebar foot: one click picks up plugins or skills installed while DSH was running, without quitting the app.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "reload",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "author": "Shaws414",
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shaws414/dsh-refresh.git"
+  },
+  "homepage": "https://github.com/Shaws414/dsh-refresh#readme",
+  "bugs": {
+    "url": "https://github.com/Shaws414/dsh-refresh/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "publish:github": "node scripts/publish-github.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
