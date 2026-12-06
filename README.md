@@ -1,56 +1,53 @@
 # dsh-refresh
 
-A **Reload page** action in the DeepSeek Harness sidebar foot, directly above **Settings**.
+[中文](README.md) · [English](README.en.md)
 
-Installing or enabling a plugin often needs the browser bundle to be loaded again before
-its UI appears. Until now the only ways were quitting DSH or a hidden developer menu entry,
-both of which restart more than necessary. This bundle adds one button that reloads the page
-only.
+在 DeepSeek Harness 侧边栏底部、**设置** 上方加一个 **「刷新页面」** 操作。
 
-## Where it appears
+安装或启用插件后，常常需要重新加载浏览器端代码，插件界面才会出现。此前只有两种办法：退出 DSH，或使用隐藏的开发者菜单项，两者都会重启超出必要的范围。这个 bundle 只加一个按钮，仅刷新页面。
 
-- Expanded sidebar: a **刷新页面 / Reload page** row under the workspace list, above **设置 / Settings**.
-- Collapsed rail: the same action as a 36px icon button.
+## 出现在哪
 
-## What it does
+- 展开的侧边栏：工作区列表下方、**设置** 上方的 **刷新页面** 一行。
+- 收起的窄栏：同一个操作，显示为 36px 图标按钮。
 
-Clicking it calls `location.reload()`. The page reconnects to the Host that is already running:
+## 它做什么
 
-- **Reloads:** the browser shell, every client plugin bundle, and therefore any UI added since the page loaded.
-- **Keeps running:** the Host process, the current session and its history, running agent turns, background jobs, and terminals.
+点击后调用 `location.reload()`，页面重连到仍在运行的 Host：
 
-The tooltip states this, so nobody expects a restart. Use the title bar's **应用 → 退出** (or the tray menu)
-when a change genuinely needs the whole application to restart, such as a new native dependency.
+- **会重新加载**：浏览器外壳、所有客户端插件 bundle，也就是页面加载之后新增的界面。
+- **不会中断**：Host 进程、当前会话及其历史、正在运行的 agent 回合、后台任务和终端。
 
-## Notes
+工具提示写明了这一点，避免被误认为重启。确实需要整个应用重启时（例如新增原生依赖），请用标题栏的 **应用 → 退出** 或托盘菜单。
 
-- Pure client plugin: no Host service, no settings, no network requests, no agent tool.
-- Styling uses host theme tokens only, so it follows light and dark themes and the 56px rail.
-- The reload happens after an 80 ms visual acknowledgement; a reduced-motion preference disables the spin.
+## 说明
 
-## Install
+- 纯客户端插件：没有 Host 服务、没有设置项、不发网络请求、不提供 agent 工具。
+- 样式只用宿主主题变量，跟随浅色 / 深色主题和 56px 窄栏。
+- 点击后有 80 ms 的视觉反馈再刷新；系统开启「减少动态效果」时取消旋转动画。
 
-Requires DeepSeek Harness `>= 0.2.2-rc.5` and Node.js `>= 22`.
+## 安装
 
-From GitHub:
+要求：DeepSeek Harness `>= 0.2.2-rc.5`，Node.js `>= 22`。
+
+从 GitHub 安装：
 
 ```bash
 dsh plugin --profile desktop add github:Shaws414/dsh-refresh
 ```
 
-Enable `dsh-refresh` on the **Plugins** page, then reload the page once — the **Reload page**
-row appears in the sidebar foot, above **Settings**. If an older local copy is installed,
-remove it first:
+装完打开 **插件** 页确认 `dsh-refresh` 已启用，刷新一次页面，侧边栏底部、**设置** 上方出现「刷新页面 / Reload page」。之前装过本地版本，先移除：
 
 ```bash
 dsh plugin --profile desktop remove dsh-refresh
 ```
 
-From a local directory (development): **插件 → 添加插件 →** a local directory, or add it to the
-profile's `dsh.profile.bundles`. On Windows use an absolute path such as `D:\plugins\dsh-refresh`.
+从本地目录安装（开发用）：**插件 → 添加插件** 选择本地目录，或写进 profile 的 `dsh.profile.bundles`。Windows 上使用绝对路径，例如 `D:\plugins\dsh-refresh`。
 
-## Publishing
+## 发布
 
-[docs/UPLOAD.md](docs/UPLOAD.md) walks through creating the repository in the browser.
-When `github.com` is slow, [docs/API-UPLOAD.md](docs/API-UPLOAD.md) publishes the same tree
-through `api.github.com` with `scripts/publish-github.mjs`.
+[docs/UPLOAD.md](docs/UPLOAD.md) 是网页版建仓库并上传的流程。`github.com` 很慢时，用 [docs/API-UPLOAD.md](docs/API-UPLOAD.md) 通过 `scripts/publish-github.mjs` 走 `api.github.com` 发布。
+
+## License
+
+MIT
